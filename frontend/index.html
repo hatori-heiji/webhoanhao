@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anov-BL ✨ Cute Content Hub</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="pb-24 md:pb-6">
+  <!-- Dynamic Navbar Injection -->
+  <div id="navbar-container"></div>
+
+  <main class="max-w-6xl mx-auto px-4 mt-6">
+    
+    <!-- Hero Banner Carousel -->
+    <section class="chibi-card p-6 md:p-10 mb-12 bg-gradient-to-r from-pink-100 to-purple-100 border-pink-200">
+      <div class="relative w-100 h-[220px] md:h-[350px] overflow-hidden rounded-2xl border-4 border-white shadow-inner flex items-center justify-center">
+        <!-- Slide Items -->
+        <div id="hero-carousel-track" class="absolute inset-0 flex transition-transform duration-700 ease-in-out">
+          <!-- Dynamically populated slides of images -->
+          <div class="w-full flex-shrink-0 h-full flex flex-col justify-center items-center p-6 text-center bg-gradient-to-br from-indigo-100 to-pink-100">
+            <span class="text-6xl mb-4 animate-chibi-float">🎨</span>
+            <h1 class="text-3xl md:text-5xl font-extrabold text-indigo-900 font-chibi">Welcome to Anov-BL!</h1>
+            <p class="mt-2 text-indigo-700 font-semibold max-w-lg">The absolute anti-slop chibi publishing platform for stories, drawings, and animations! ✨</p>
+          </div>
+        </div>
+        
+        <!-- Controls -->
+        <button id="hero-prev" class="absolute left-4 z-10 p-2.5 rounded-full bg-white/70 hover:bg-white border border-purple-200 shadow-md text-purple-700 font-bold transition-all">&larr;</button>
+        <button id="hero-next" class="absolute right-4 z-10 p-2.5 rounded-full bg-white/70 hover:bg-white border border-purple-200 shadow-md text-purple-700 font-bold transition-all">&rarr;</button>
+      </div>
+    </section>
+
+    <!-- Content Sections (Stories, Images, Videos) -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      
+      <!-- STORIES SECTION -->
+      <section class="chibi-card p-6 flex flex-col items-center">
+        <h2 class="text-2xl text-purple-800 font-bold mb-4 flex items-center space-x-2">
+          <span>📚</span> <span>Chibi Stories</span>
+        </h2>
+        <div class="w-full relative">
+          <!-- Stacked Card Carousel container -->
+          <div id="stories-carousel-container" class="stacked-carousel-container">
+            <div class="text-purple-600 font-bold text-center animate-pulse mt-12">No stories uploaded yet...</div>
+          </div>
+          <!-- Controls -->
+          <div class="flex justify-between items-center w-full px-8 mt-4">
+            <button id="stories-prev" class="chibi-btn chibi-btn-pink px-4 py-2 text-xs">Prev</button>
+            <button id="stories-next" class="chibi-btn chibi-btn-purple px-4 py-2 text-xs">Next</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- IMAGES SECTION -->
+      <section class="chibi-card p-6 flex flex-col items-center">
+        <h2 class="text-2xl text-pink-700 font-bold mb-4 flex items-center space-x-2">
+          <span>🎨</span> <span>Chibi Fanart</span>
+        </h2>
+        <div class="w-full relative">
+          <div id="images-carousel-container" class="stacked-carousel-container">
+            <div class="text-pink-500 font-bold text-center animate-pulse mt-12">No fanart uploaded yet...</div>
+          </div>
+          <div class="flex justify-between items-center w-full px-8 mt-4">
+            <button id="images-prev" class="chibi-btn chibi-btn-pink px-4 py-2 text-xs">Prev</button>
+            <button id="images-next" class="chibi-btn chibi-btn-purple px-4 py-2 text-xs">Next</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIDEOS SECTION -->
+      <section class="chibi-card p-6 flex flex-col items-center">
+        <h2 class="text-2xl text-indigo-700 font-bold mb-4 flex items-center space-x-2">
+          <span>🎬</span> <span>Chibi Videos</span>
+        </h2>
+        <div class="w-full relative">
+          <div id="videos-carousel-container" class="stacked-carousel-container">
+            <div class="text-indigo-500 font-bold text-center animate-pulse mt-12">No videos uploaded yet...</div>
+          </div>
+          <div class="flex justify-between items-center w-full px-8 mt-4">
+            <button id="videos-prev" class="chibi-btn chibi-btn-pink px-4 py-2 text-xs">Prev</button>
+            <button id="videos-next" class="chibi-btn chibi-btn-purple px-4 py-2 text-xs">Next</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/home.js"></script>
+</body>
+</html>

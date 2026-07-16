@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Chibi Profile ✨ Anov-BL</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="pb-24 md:pb-6">
+  <!-- Dynamic Navbar Injection -->
+  <div id="navbar-container"></div>
+
+  <main class="max-w-xl mx-auto px-4 mt-8">
+    <div class="chibi-card p-6 md:p-8 bg-white/90 border-pink-200 text-center relative overflow-hidden">
+      <!-- Decorative background bubble -->
+      <div class="absolute -top-10 -right-10 w-32 h-32 bg-pink-100 rounded-full blur-2xl opacity-70"></div>
+      <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-purple-100 rounded-full blur-2xl opacity-70"></div>
+
+      <div class="relative z-10">
+        <!-- Avatar Display & Edit Container -->
+        <div class="relative w-32 h-32 mx-auto mb-4 group cursor-pointer">
+          <img id="profile-avatar" class="w-full h-full rounded-full border-4 border-slate-700 object-cover shadow-md animate-chibi-float" src="https://api.dicebear.com/7.x/bottts/svg" alt="avatar" />
+          <div class="absolute inset-0 bg-black/40 rounded-full opacity-0 group-hover:opacity-100 flex items-center justify-center text-white text-xs font-bold font-chibi transition-all">
+            Change Photo 📸
+          </div>
+          <!-- Hidden File Input for Avatar Upload -->
+          <input type="file" id="avatar-input" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer" />
+        </div>
+
+        <!-- Role Badge -->
+        <div class="mb-4">
+          <span id="profile-role" class="bg-purple-100 text-purple-700 text-xs font-black px-4 py-1.5 rounded-full border-2 border-purple-200 inline-block uppercase tracking-wider font-chibi">
+            Loading...
+          </span>
+        </div>
+
+        <!-- User Information -->
+        <h1 class="text-2xl font-black text-slate-800 font-chibi mb-1">
+          <span id="profile-display-name">Loading...</span>
+        </h1>
+        <p class="text-sm text-slate-500 font-bold mb-6 font-chibi">
+          @<span id="profile-username">loading</span>
+        </p>
+
+        <!-- Edit Profile Form -->
+        <form id="profile-form" class="space-y-4 text-left border-t border-slate-100 pt-6">
+          <div class="flex flex-col">
+            <label class="text-xs font-extrabold text-slate-700 font-chibi mb-1">Edit Display Name ✨</label>
+            <input type="text" id="display-name-input" required class="px-4 py-3 rounded-2xl border-2 border-slate-700 focus:border-pink-500 focus:outline-none font-bold text-sm bg-pink-50/10" />
+          </div>
+          
+          <div class="flex flex-col">
+            <label class="text-xs font-extrabold text-slate-700 font-chibi mb-1">Username (Read-Only 🔒)</label>
+            <input type="text" id="username-input-disabled" disabled class="px-4 py-3 rounded-2xl border-2 border-slate-300 bg-slate-100 text-slate-400 font-bold text-sm cursor-not-allowed" />
+          </div>
+
+          <button type="submit" class="chibi-btn chibi-btn-pink w-full py-3 text-sm">
+            Save Profile Settings ✨
+          </button>
+        </form>
+
+        <button type="button" id="password-reset-btn" class="mt-4 w-full chibi-btn chibi-btn-blue py-3 text-sm">
+          Manage Password / Security 🔐
+        </button>
+      </div>
+
+      <section class="relative z-10 mt-8 text-left">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-xl font-extrabold text-purple-900 font-chibi">Your Chibi Library 📚</h2>
+          <a href="create.html" class="text-xs font-black text-pink-600">+ Create more</a>
+        </div>
+
+        <div class="grid gap-3">
+          <div class="chibi-card p-4 bg-white/70 border-purple-200">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-sm font-extrabold text-purple-800 font-chibi">Stories</h3>
+            </div>
+            <div id="profile-stories-list" class="space-y-2"></div>
+          </div>
+          <div class="chibi-card p-4 bg-white/70 border-pink-200">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-sm font-extrabold text-pink-800 font-chibi">Images</h3>
+            </div>
+            <div id="profile-images-list" class="space-y-2"></div>
+          </div>
+          <div class="chibi-card p-4 bg-white/70 border-indigo-200">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-sm font-extrabold text-indigo-800 font-chibi">Videos</h3>
+            </div>
+            <div id="profile-videos-list" class="space-y-2"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/profile.js"></script>
+</body>
+</html>

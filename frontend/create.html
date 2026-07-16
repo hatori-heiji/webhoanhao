@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Chibi Magic ✨ Anov-BL</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="pb-24 md:pb-6">
+  <!-- Dynamic Navbar Injection -->
+  <div id="navbar-container"></div>
+
+  <main class="max-w-3xl mx-auto px-4 mt-6">
+    <div class="chibi-card p-6 md:p-8 bg-white/80 border-purple-200">
+      
+      <div class="text-center mb-8">
+        <span class="text-5xl animate-chibi-float inline-block">🚀</span>
+        <h1 class="text-3xl md:text-4xl font-extrabold text-purple-900 font-chibi mt-2">Create Chibi Magic</h1>
+        <p class="text-purple-600 font-bold mt-1">Publish stories, upload fanart, or share MP4 animations! ✨</p>
+      </div>
+
+      <!-- Tab Buttons -->
+      <div class="flex border-b border-purple-200 mb-6 justify-around md:justify-start md:space-x-4">
+        <button id="tab-story" class="py-3 px-6 text-sm md:text-base font-bold text-purple-900 border-b-4 border-purple-600 transition-all font-chibi">
+          📖 Create Story
+        </button>
+        <button id="tab-image" class="py-3 px-6 text-sm md:text-base font-bold text-slate-500 hover:text-purple-700 border-b-4 border-transparent transition-all font-chibi">
+          🎨 Upload Image
+        </button>
+        <button id="tab-video" class="py-3 px-6 text-sm md:text-base font-bold text-slate-500 hover:text-purple-700 border-b-4 border-transparent transition-all font-chibi">
+          🎬 Upload Video
+        </button>
+      </div>
+
+      <!-- Tab Contents -->
+      <div id="forms-container">
+
+        <!-- 1. CREATE STORY FORM -->
+        <form id="form-story" class="space-y-6">
+          <div class="flex flex-col">
+            <label class="text-sm font-extrabold text-purple-950 font-chibi mb-1.5">Story Title ✨</label>
+            <input type="text" name="title" required placeholder="Give your story a cute name!" class="px-4 py-3 rounded-2xl border-2 border-slate-700 focus:border-purple-600 focus:outline-none font-bold text-sm bg-purple-50/20" />
+          </div>
+          <div class="flex flex-col">
+            <label class="text-sm font-extrabold text-purple-950 font-chibi mb-1.5">Story Description Preview 📖</label>
+            <textarea name="description" rows="3" required placeholder="Write a short teaser about what happens in your story..." class="px-4 py-3 rounded-2xl border-2 border-slate-700 focus:border-purple-600 focus:outline-none font-bold text-sm bg-purple-50/20"></textarea>
+          </div>
+          <div class="flex flex-col">
+            <label class="text-sm font-extrabold text-purple-950 font-chibi mb-1.5">Story Thumbnail 🎨</label>
+            <div class="border-2 border-dashed border-slate-400 hover:border-purple-600 rounded-2xl p-6 text-center cursor-pointer relative bg-slate-50 transition-all">
+              <input type="file" name="thumbnail" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer file-input" />
+              <div class="preview-text">
+                <span class="text-3xl mb-1 block">📸</span>
+                <span class="text-xs font-bold text-slate-500">Click to choose image or drag and drop</span>
+              </div>
+              <img class="hidden max-h-32 mx-auto rounded-xl border border-pink-200 mt-2 object-cover file-preview" />
+            </div>
+          </div>
+          
+          <button type="submit" class="chibi-btn chibi-btn-pink w-full py-3.5 text-base">
+            Create Story Book 📚
+          </button>
+        </form>
+
+        <!-- 2. UPLOAD IMAGE FORM (Hidden initially) -->
+        <form id="form-image" class="space-y-6 hidden">
+          <div class="flex flex-col">
+            <label class="text-sm font-extrabold text-purple-950 font-chibi mb-1.5">Artwork Title ✨</label>
+            <input type="text" name="title" required placeholder="What did you draw?" class="px-4 py-3 rounded-2xl border-2 border-slate-700 focus:border-pink-600 focus:outline-none font-bold text-sm bg-pink-50/20" />
+          </div>
+          <div class="flex flex-col">
+            <label class="text-sm font-extrabold text-purple-950 font-chibi mb-1.5">Artwork Description 🎨</label>
+            <textarea name="description" rows="3" required placeholder="Describe your masterpiece..." class="px-4 py-3 rounded-2xl border-2 border-slate-700 focus:border-pink-600 focus:outline-none font-bold text-sm bg-pink-50/20"></textarea>
+          </div>
+          <div class="flex flex-col">
+            <label class="text-sm font-extrabold text-purple-950 font-chibi mb-1.5">Artwork Image File 🖼️</label>
+            <div class="border-2 border-dashed border-slate-400 hover:border-pink-600 rounded-2xl p-6 text-center cursor-pointer relative bg-slate-50 transition-all">
+              <input type="file" name="image" accept="image/*" required class="absolute inset-0 opacity-0 cursor-pointer file-input" />
+              <div class="preview-text">
+                <span class="text-3xl mb-1 block">📸</span>
+                <span class="text-xs font-bold text-slate-500">Click to upload your image file</span>
+              </div>
+              <img class="hidden max-h-32 mx-auto rounded-xl border border-pink-200 mt-2 object-cover file-preview" />
+            </div>
+          </div>
+          
+          <button type="submit" class="chibi-btn chibi-btn-blue w-full py-3.5 text-base">
+            Upload Masterpiece 🎨
+          </button>
+        </form>
+
+        <!-- 3. UPLOAD VIDEO FORM (Hidden initially) -->
+        <form id="form-video" class="space-y-6 hidden">
+          <div class="flex flex-col">
+            <label class="text-sm font-extrabold text-purple-950 font-chibi mb-1.5">Video Title ✨</label>
+            <input type="text" name="title" required placeholder="What is your animation about?" class="px-4 py-3 rounded-2xl border-2 border-slate-700 focus:border-indigo-600 focus:outline-none font-bold text-sm bg-indigo-50/20" />
+          </div>
+          <div class="flex flex-col">
+            <label class="text-sm font-extrabold text-purple-950 font-chibi mb-1.5">Video Description 🎬</label>
+            <textarea name="description" rows="3" required placeholder="Write a description about your video..." class="px-4 py-3 rounded-2xl border-2 border-slate-700 focus:border-indigo-600 focus:outline-none font-bold text-sm bg-indigo-50/20"></textarea>
+          </div>
+          <div class="flex flex-col">
+            <label class="text-sm font-extrabold text-purple-950 font-chibi mb-1.5">MP4 Video File 🎬</label>
+            <div class="border-2 border-dashed border-slate-400 hover:border-indigo-600 rounded-2xl p-6 text-center cursor-pointer relative bg-slate-50 transition-all">
+              <input type="file" name="video" accept="video/mp4" required class="absolute inset-0 opacity-0 cursor-pointer file-input-video" />
+              <div class="preview-text-video">
+                <span class="text-3xl mb-1 block">🎥</span>
+                <span class="text-xs font-bold text-slate-500">Click to choose MP4 video file</span>
+              </div>
+              <div class="hidden text-xs text-indigo-600 font-bold mt-2 video-file-name"></div>
+            </div>
+          </div>
+          <div class="flex flex-col">
+            <label class="text-sm font-extrabold text-purple-950 font-chibi mb-1.5">Video Thumbnail 🖼️ (Optional)</label>
+            <div class="border-2 border-dashed border-slate-400 hover:border-indigo-600 rounded-2xl p-6 text-center cursor-pointer relative bg-slate-50 transition-all">
+              <input type="file" name="thumbnail" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer file-input" />
+              <div class="preview-text">
+                <span class="text-3xl mb-1 block">📸</span>
+                <span class="text-xs font-bold text-slate-500">Choose a cute preview thumbnail</span>
+              </div>
+              <img class="hidden max-h-32 mx-auto rounded-xl border border-indigo-200 mt-2 object-cover file-preview" />
+            </div>
+          </div>
+          
+          <button type="submit" class="chibi-btn chibi-btn-purple w-full py-3.5 text-base">
+            Upload Video 🎬
+          </button>
+        </form>
+
+      </div>
+
+    </div>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/create.js"></script>
+</body>
+</html>

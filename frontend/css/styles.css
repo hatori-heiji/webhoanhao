@@ -1,0 +1,212 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --font-chibi: 'Outfit', sans-serif;
+  --font-sans: 'Inter', sans-serif;
+  
+  /* Soft Pastel Theme Colors */
+  --color-chibi-pink: #ffb7b2;
+  --color-chibi-peach: #ffd1b3;
+  --color-chibi-yellow: #ffeebb;
+  --color-chibi-green: #c1e7c4;
+  --color-chibi-blue: #b3e5fc;
+  --color-chibi-purple: #e1bee7;
+  --color-chibi-dark: #2d263b;
+  --color-chibi-light: #fffaf0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: linear-gradient(135deg, #fff2f2 0%, #f4e8ff 50%, #e6f7ff 100%);
+  background-attachment: fixed;
+  color: var(--color-chibi-dark);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-chibi);
+  font-weight: 700;
+}
+
+/* Cute Chibi Floating Cards with Glassmorphism */
+.chibi-card {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 3px solid #ffd8d6;
+  border-radius: 24px;
+  box-shadow: 0 10px 25px -5px rgba(255, 183, 178, 0.35), 
+              0 8px 10px -6px rgba(255, 183, 178, 0.2);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.chibi-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: #ffb7b2;
+  box-shadow: 0 20px 35px -5px rgba(255, 183, 178, 0.5), 
+              0 15px 15px -8px rgba(255, 183, 178, 0.3);
+}
+
+/* Glass panel */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 32px 0 rgba(142, 142, 142, 0.08);
+}
+
+/* Chibi Buttons */
+.chibi-btn {
+  font-family: var(--font-chibi);
+  font-weight: 700;
+  border-radius: 16px;
+  border: 3px solid #2d263b;
+  box-shadow: 0 4px 0 #2d263b;
+  transition: all 0.15s ease-in-out;
+  transform: translateY(0);
+}
+
+.chibi-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 0px 0 #2d263b;
+}
+
+.chibi-btn-pink {
+  background-color: var(--color-chibi-pink);
+  color: var(--color-chibi-dark);
+}
+.chibi-btn-pink:hover {
+  background-color: #ffa39e;
+}
+
+.chibi-btn-purple {
+  background-color: var(--color-chibi-purple);
+  color: var(--color-chibi-dark);
+}
+.chibi-btn-purple:hover {
+  background-color: #d39ee7;
+}
+
+.chibi-btn-blue {
+  background-color: var(--color-chibi-blue);
+  color: var(--color-chibi-dark);
+}
+.chibi-btn-blue:hover {
+  background-color: #9cd6f7;
+}
+
+.chibi-btn-yellow {
+  background-color: var(--color-chibi-yellow);
+  color: var(--color-chibi-dark);
+}
+.chibi-btn-yellow:hover {
+  background-color: #ffd88a;
+}
+
+/* Floating Animations */
+@keyframes chibi-float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.animate-chibi-float {
+  animation: chibi-float 4s ease-in-out infinite;
+}
+
+.animate-chibi-float-delayed {
+  animation: chibi-float 4.5s ease-in-out infinite;
+  animation-delay: 0.5s;
+}
+
+/* Stacking Card Carousel Rules */
+.stacked-carousel-container {
+  position: relative;
+  height: 380px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.stacked-card {
+  position: absolute;
+  width: 280px;
+  height: 350px;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  border-radius: 24px;
+}
+
+.stacked-card.active {
+  z-index: 30;
+  transform: translateX(0) scale(1) rotate(0deg);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.stacked-card.prev {
+  z-index: 20;
+  transform: translateX(-120px) scale(0.9) rotate(-6deg);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.stacked-card.next {
+  z-index: 20;
+  transform: translateX(120px) scale(0.9) rotate(6deg);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.stacked-card.hidden-left {
+  z-index: 10;
+  transform: translateX(-240px) scale(0.8) rotate(-12deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stacked-card.hidden-right {
+  z-index: 10;
+  transform: translateX(240px) scale(0.8) rotate(12deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-chibi-pink);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ffa39e;
+}
+
+/* Page Loader styling */
+#global-loader {
+  background: rgba(255, 250, 240, 0.95);
+  backdrop-filter: blur(10px);
+}
+
+.animate-spin-reverse {
+  animation: spin-reverse 1s linear infinite;
+}
+
+@keyframes spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}

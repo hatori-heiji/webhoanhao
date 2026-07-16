@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Read Story ✨ Anov-BL</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="pb-24 md:pb-6">
+  <!-- Dynamic Navbar Injection -->
+  <div id="navbar-container"></div>
+
+  <main class="max-w-4xl mx-auto px-4 mt-6">
+    
+    <!-- 1. STORY DETAILS HEADER -->
+    <div id="story-details-card" class="chibi-card p-6 md:p-8 bg-white/80 border-purple-200 mb-8 flex flex-col md:flex-row gap-6 relative overflow-hidden">
+      <!-- Loading state placeholder -->
+      <div class="text-center w-full py-12 text-slate-400 font-bold font-chibi animate-pulse">Loading story details...</div>
+    </div>
+
+    <!-- 2. CHAPTERS LIST CONTAINER -->
+    <div class="chibi-card p-6 md:p-8 bg-white/90 border-pink-200">
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl text-pink-700 font-bold font-chibi flex items-center space-x-2">
+          <span>📖</span> <span>Chapters</span>
+        </h2>
+        <!-- Triggered only for creators of this story/Security/Admin -->
+        <button id="add-chapter-btn" class="hidden chibi-btn chibi-btn-pink px-4 py-2 text-xs">
+          + Add Chapter
+        </button>
+      </div>
+
+      <div id="chapters-list" class="space-y-4">
+        <!-- Rendered Dynamically -->
+        <div class="text-center py-6 text-slate-400 font-bold font-chibi">Loading chapter index...</div>
+      </div>
+    </div>
+
+    <!-- 3. READ INTERFACE (Hidden initially, shown when viewing a chapter) -->
+    <div id="reader-overlay" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-center justify-center p-4">
+      <div class="chibi-card max-w-3xl w-full bg-orange-50 border-orange-200 p-6 md:p-8 flex flex-col relative max-h-[90vh]">
+        <!-- Close -->
+        <button id="reader-close-btn" class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-orange-400 hover:bg-orange-500 text-white font-black border-2 border-white shadow-md flex items-center justify-center text-lg">×</button>
+        
+        <!-- Header -->
+        <div class="border-b border-orange-200/50 pb-4 mb-4">
+          <p id="reader-story-title" class="text-xs font-bold text-orange-600 font-chibi uppercase tracking-wider">STORY TITLE</p>
+          <h2 id="reader-chapter-title" class="text-2xl md:text-3xl font-extrabold text-slate-800 font-chibi mt-1">Chapter Title</h2>
+        </div>
+
+        <!-- Scrollable Rich Content Reader -->
+        <div id="reader-content-body" class="overflow-y-auto leading-relaxed text-slate-700 text-sm md:text-base pr-2 mb-6 font-medium whitespace-pre-wrap max-h-[50vh]">
+          <!-- Chapter Rich text HTML injected here -->
+        </div>
+
+        <!-- Navigation controls inside reader -->
+        <div class="flex justify-between items-center border-t border-orange-200/50 pt-4">
+          <button id="reader-prev-btn" class="chibi-btn chibi-btn-pink px-4 py-2 text-xs">Previous Chapter</button>
+          <span id="reader-page-number" class="text-xs text-orange-700 font-extrabold font-chibi">Page X</span>
+          <button id="reader-next-btn" class="chibi-btn chibi-btn-purple px-4 py-2 text-xs">Next Chapter</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. EDIT STORY MODAL -->
+    <div id="edit-story-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="chibi-card max-w-xl w-full bg-white border-purple-200 p-6 relative">
+        <button id="edit-story-close" class="absolute top-4 right-4 text-slate-500 hover:text-slate-800 font-bold">Close ×</button>
+        <h2 class="text-2xl text-purple-900 font-extrabold font-chibi mb-4">Edit Story Details</h2>
+        <form id="edit-story-form" class="space-y-4">
+          <div class="flex flex-col">
+            <label class="text-xs font-extrabold text-slate-700 font-chibi mb-1">Story Title</label>
+            <input type="text" id="edit-story-title" required class="px-3 py-2.5 rounded-xl border-2 border-slate-700 font-bold text-xs" />
+          </div>
+          <div class="flex flex-col">
+            <label class="text-xs font-extrabold text-slate-700 font-chibi mb-1">Description</label>
+            <textarea id="edit-story-desc" rows="3" required class="px-3 py-2.5 rounded-xl border-2 border-slate-700 font-bold text-xs"></textarea>
+          </div>
+          <div class="flex flex-col">
+            <label class="text-xs font-extrabold text-slate-700 font-chibi mb-1">New Thumbnail (Optional)</label>
+            <input type="file" id="edit-story-thumb" accept="image/*" class="text-xs font-bold" />
+          </div>
+          <button type="submit" class="chibi-btn chibi-btn-pink w-full py-2.5 text-xs">Save Changes ✨</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- 5. ADD/EDIT CHAPTER MODAL -->
+    <div id="chapter-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="chibi-card max-w-2xl w-full bg-white border-pink-200 p-6 relative max-h-[95vh] overflow-y-auto">
+        <button id="chapter-modal-close" class="absolute top-4 right-4 text-slate-500 hover:text-slate-800 font-bold">Close ×</button>
+        <h2 id="chapter-modal-title" class="text-2xl text-pink-700 font-extrabold font-chibi mb-4">Add Story Chapter</h2>
+        
+        <form id="chapter-form" class="space-y-4">
+          <input type="hidden" id="edit-chapter-id" value="" />
+          <div class="flex flex-col">
+            <label class="text-xs font-extrabold text-slate-700 font-chibi mb-1">Chapter Title</label>
+            <input type="text" id="chapter-title" required placeholder="What is this chapter called?" class="px-3 py-2.5 rounded-xl border-2 border-slate-700 font-bold text-xs" />
+          </div>
+          <div class="flex flex-col">
+            <label class="text-xs font-extrabold text-slate-700 font-chibi mb-1">Chapter Summary/Teaser (Optional)</label>
+            <textarea id="chapter-desc" rows="2" placeholder="Brief summary of this chapter..." class="px-3 py-2.5 rounded-xl border-2 border-slate-700 font-bold text-xs"></textarea>
+          </div>
+          
+          <!-- Lite Rich Text Editor Controls -->
+          <div class="flex flex-col">
+            <label class="text-xs font-extrabold text-slate-700 font-chibi mb-1">Chapter Content 📖</label>
+            <div class="flex space-x-1.5 p-2 bg-slate-100 rounded-t-xl border-x-2 border-t-2 border-slate-700">
+              <button type="button" onclick="wrapText('b')" class="px-2.5 py-1 text-xs font-black bg-white hover:bg-slate-200 border border-slate-400 rounded">B</button>
+              <button type="button" onclick="wrapText('i')" class="px-2.5 py-1 text-xs font-black italic bg-white hover:bg-slate-200 border border-slate-400 rounded">I</button>
+              <button type="button" onclick="wrapText('h2')" class="px-2.5 py-1 text-xs font-black bg-white hover:bg-slate-200 border border-slate-400 rounded">H2</button>
+              <button type="button" onclick="wrapText('p')" class="px-2.5 py-1 text-xs font-bold bg-white hover:bg-slate-200 border border-slate-400 rounded">P</button>
+              <button type="button" onclick="insertSmile()" class="px-2.5 py-1 text-xs bg-white hover:bg-slate-200 border border-slate-400 rounded">✨</button>
+            </div>
+            <textarea id="chapter-content" rows="8" required placeholder="Write your chapter details here..." class="px-3 py-2.5 rounded-b-xl border-x-2 border-b-2 border-slate-700 font-medium text-xs focus:outline-none focus:border-pink-500"></textarea>
+          </div>
+          
+          <div class="flex flex-col">
+            <label class="text-xs font-extrabold text-slate-700 font-chibi mb-1">Chapter Illustration (Optional)</label>
+            <input type="file" id="chapter-thumb" accept="image/*" class="text-xs font-bold" />
+          </div>
+          
+          <button type="submit" id="chapter-submit-btn" class="chibi-btn chibi-btn-pink w-full py-2.5 text-xs">Add Chapter Book ✨</button>
+        </form>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    // Injectable rich text helper functions in global scope for editor panel
+    function wrapText(tag) {
+      const textarea = document.getElementById("chapter-content");
+      const start = textarea.selectionStart;
+      const end = textarea.selectionEnd;
+      const text = textarea.value;
+      const selected = text.substring(start, end);
+      const replacement = `<${tag}>${selected || "text"}</${tag}>`;
+      textarea.value = text.substring(0, start) + replacement + text.substring(end);
+      textarea.focus();
+      textarea.setSelectionRange(start + tag.length + 2, start + tag.length + 2 + (selected ? selected.length : 4));
+    }
+    function insertSmile() {
+      const textarea = document.getElementById("chapter-content");
+      const start = textarea.selectionStart;
+      const text = textarea.value;
+      textarea.value = text.substring(0, start) + "✨" + text.substring(start);
+      textarea.focus();
+      textarea.setSelectionRange(start + 2, start + 2);
+    }
+  </script>
+
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/story.js"></script>
+</body>
+</html>
